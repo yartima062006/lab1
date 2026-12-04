@@ -5,6 +5,9 @@
 #include "SciFi.h"
 #include "Exceptions.h"
 #include "Utils.h"
+#ifdef _WIN32
+#include <windows.h>
+#endif
 
 static void addObject(Keeper& k) {
     std::cout << "1. Поэт\n2. Романист\n3. Фантаст\n0. Отмена\n";
@@ -19,6 +22,10 @@ static void addObject(Keeper& k) {
 }
 
 int main() {
+#ifdef _WIN32
+    SetConsoleCP(65001);
+    SetConsoleOutputCP(65001);
+#endif
     Keeper keeper;
     bool run = true;
     while (run) {
